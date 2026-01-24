@@ -13,4 +13,8 @@ export PORT="${PORT:-3000}"
 export RUBY_DEBUG_OPEN="true"
 export RUBY_DEBUG_LAZY="true"
 
+if [ -f ".env" ]; then
+  set -- -e .env "$@"
+fi
+
 exec foreman start -f Procfile.dev "$@"
