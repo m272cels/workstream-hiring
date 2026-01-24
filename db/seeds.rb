@@ -1,9 +1,26 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
-#
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
+puts "Seeding organizations..."
+
+organizations = [
+  {
+    name: "Burger Bros Franchise",
+    industry: "Quick Service Restaurant",
+    description: "Multi-unit burger franchise focused on high-volume hiring."
+  },
+  {
+    name: "Luna Market Group",
+    industry: "Grocery Retail",
+    description: "Regional grocery operator with hourly roles across multiple locations."
+  },
+  {
+    name: "Pacific Grounds Coffee",
+    industry: "Hospitality",
+    description: "Boutique coffee chain with seasonal and part-time staffing needs."
+  }
+]
+
+organizations.each do |attrs|
+  organization = Organization.find_or_create_by!(name: attrs[:name])
+  organization.update!(attrs)
+end
+
+puts "Seeded #{Organization.count} organizations."
