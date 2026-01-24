@@ -112,6 +112,7 @@ When you are asked to implement a feature or fix a bug, follow this process:
 1.  **Unit Check**: Run the specific test again: `bin/rails test path/to/file.rb`.
 2.  **Regression Check**: Run the full suite if the change is risky: `bin/rails test`.
 3.  **Security**: If you added new params or queries, run `bin/brakeman`.
+4.  **Style Check**: Run `bin/rubocop` on all changed files to ensure no lint issues before committing.
 
 ### Common Pitfalls to Avoid
 - **Do not introduce RSpec**. This project uses Minitest.
