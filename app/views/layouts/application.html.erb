@@ -13,7 +13,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
     <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
@@ -27,16 +27,22 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body style="font-family: 'Manrope', 'Avenir Next', 'Helvetica Neue', sans-serif;">
+  <body style="font-family: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';">
     <div class="min-h-screen bg-slate-200 text-slate-900 flex">
       <aside class="w-64 bg-slate-900 text-slate-200 px-4 py-6 flex flex-col">
         <div class="flex items-center justify-between mb-8">
-          <div class="h-10 w-10 rounded-xl bg-blue-600 flex items-center justify-center text-white font-semibold">
-            ≋
+          <div class="h-11 w-11 rounded-xl bg-blue-600 flex items-center justify-center" aria-hidden="true">
+            <svg class="h-6 w-6" viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M13.4076 14.9078C12.311 15.023 11.1904 15.5853 10.0441 16.7308C9.65237 17.1222 9.02026 17.1177 8.63225 16.7207C8.24423 16.3236 8.24723 15.6845 8.63895 15.2931C10.0157 13.9174 11.5355 13.0742 13.1965 12.8996C14.8575 12.725 16.5194 13.2338 18.1521 14.2932C19.5116 15.1753 20.7245 15.4923 21.8211 15.3771C22.9177 15.2618 24.0382 14.6995 25.1846 13.554C25.5763 13.1626 26.2084 13.1672 26.5964 13.5642C26.9844 13.9612 26.9814 14.6004 26.5897 14.9918C25.213 16.3675 23.6932 17.2107 22.0322 17.3852C20.3712 17.5598 18.7092 17.051 17.0766 15.9917C15.7171 15.1096 14.5042 14.7925 13.4076 14.9078Z" fill="#FDFDFD"/>
+              <path d="M13.4076 21.0005C12.311 21.1158 11.1904 21.678 10.0441 22.8235C9.65237 23.2149 9.02026 23.2104 8.63225 22.8134C8.24423 22.4163 8.24723 21.7772 8.63895 21.3858C10.0157 20.0101 11.5355 19.1669 13.1965 18.9923C14.8575 18.8178 16.5194 19.3265 18.1521 20.3859C19.5116 21.268 20.7245 21.585 21.8211 21.4698C22.9177 21.3545 24.0382 20.7922 25.1846 19.6468C25.5763 19.2553 26.2084 19.2599 26.5964 19.6569C26.9844 20.0539 26.9814 20.6931 26.5897 21.0845C25.213 22.4602 23.6932 23.3034 22.0322 23.4779C20.3712 23.6525 18.7092 23.1437 17.0766 22.0844C15.7171 21.2023 14.5042 20.8852 13.4076 21.0005Z" fill="#FDFDFD"/>
+            </svg>
           </div>
           <button class="text-slate-400 hover:text-slate-200" type="button" aria-label="Collapse sidebar">
-            <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-              <path fill-rule="evenodd" d="M3 5.75A.75.75 0 0 1 3.75 5h12.5a.75.75 0 0 1 0 1.5H3.75A.75.75 0 0 1 3 5.75Zm0 4.25a.75.75 0 0 1 .75-.75h12.5a.75.75 0 0 1 0 1.5H3.75A.75.75 0 0 1 3 10Zm0 4.25a.75.75 0 0 1 .75-.75h7.5a.75.75 0 0 1 0 1.5h-7.5A.75.75 0 0 1 3 14.25Z" clip-rule="evenodd" />
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 7h8" />
+              <path d="M4 12h12" />
+              <path d="M4 17h8" />
+              <path d="M18 7l2 2-2 2" />
             </svg>
           </button>
         </div>
@@ -44,25 +50,13 @@
         <nav class="space-y-6 text-sm">
           <div class="space-y-2">
             <a class="flex items-center gap-3 rounded-xl px-3 py-2 text-slate-300 hover:bg-slate-800 hover:text-white" href="#">
-              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5.5a1 1 0 0 1-1-1v-6h-3v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" />
               </svg>
               Home
             </a>
             <a class="flex items-center gap-3 rounded-xl px-3 py-2 text-slate-300 hover:bg-slate-800 hover:text-white" href="#">
-              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-              </svg>
-              Messages
-            </a>
-            <a class="flex items-center gap-3 rounded-xl px-3 py-2 text-slate-300 hover:bg-slate-800 hover:text-white" href="#">
-              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <path d="M8 7V3m8 4V3M5 11h14M5 21h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2z" />
-              </svg>
-              Scheduling
-            </a>
-            <a class="flex items-center gap-3 rounded-xl px-3 py-2 text-slate-300 hover:bg-slate-800 hover:text-white" href="#">
-              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M3 3v18h18" />
                 <path d="m7 15 4-4 3 3 5-5" />
               </svg>
@@ -74,26 +68,21 @@
             <p class="px-3">Hiring</p>
             <div class="space-y-2 text-sm normal-case tracking-normal">
               <a class="flex items-center gap-3 rounded-xl px-3 py-2 bg-slate-800 text-white" href="#">
-                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <path d="M16 11c1.66 0 3-1.79 3-4s-1.34-4-3-4-3 1.79-3 4 1.34 4 3 4Z" />
-                  <path d="M8 11c1.66 0 3-1.79 3-4S9.66 3 8 3 5 4.79 5 7s1.34 4 3 4Z" />
-                  <path d="M5 21v-2a4 4 0 0 1 4-4h7" />
-                  <path d="M14 21v-2a4 4 0 0 1 4-4h1" />
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3.5" y="3.5" width="17" height="17" rx="3" />
+                  <circle cx="12" cy="10" r="3" />
+                  <path d="M6.5 18c1.4-2.3 3.3-3.5 5.5-3.5s4.1 1.2 5.5 3.5" />
                 </svg>
                 Applicants
               </a>
               <a class="flex items-center gap-3 rounded-xl px-3 py-2 text-slate-300 hover:bg-slate-800 hover:text-white" href="#">
-                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <path d="M4 4h16v12H8l-4 4z" />
-                  <path d="M8 9h8" />
-                  <path d="M8 13h5" />
-                </svg>
-                Sourcing Tools
-              </a>
-              <a class="flex items-center gap-3 rounded-xl px-3 py-2 text-slate-300 hover:bg-slate-800 hover:text-white" href="#">
-                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <path d="M6 3h12v6H6z" />
-                  <path d="M6 13h12v8H6z" />
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 3h7l4 4v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />
+                  <path d="M14 3v5h5" />
+                  <path d="M8 11h6" />
+                  <path d="M8 15h4" />
+                  <path d="M16.5 12.5v5" />
+                  <path d="M14 15h5" />
                 </svg>
                 Job Postings
               </a>
@@ -104,51 +93,13 @@
             <p class="px-3">Team Management</p>
             <div class="space-y-2 text-sm normal-case tracking-normal">
               <a class="flex items-center gap-3 rounded-xl px-3 py-2 text-slate-300 hover:bg-slate-800 hover:text-white" href="#">
-                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <path d="M12 11c2.21 0 4-2.24 4-5s-1.79-5-4-5-4 2.24-4 5 1.79 5 4 5Z" />
-                  <path d="M3 21v-2a6 6 0 0 1 6-6h6a6 6 0 0 1 6 6v2" />
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="9" cy="9" r="3" />
+                  <circle cx="17" cy="10" r="2.5" />
+                  <path d="M3.5 19c1.6-2.6 3.6-4 5.5-4s4 1.4 5.5 4" />
+                  <path d="M13.8 19c.6-1.6 1.8-2.5 3.4-2.5 1.2 0 2.4.5 3.3 1.5" />
                 </svg>
                 Team
-              </a>
-              <a class="flex items-center gap-3 rounded-xl px-3 py-2 text-slate-300 hover:bg-slate-800 hover:text-white" href="#">
-                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <path d="M4 7h16" />
-                  <path d="M7 4v6" />
-                  <rect x="3" y="3" width="18" height="18" rx="2" />
-                </svg>
-                E-Verify
-              </a>
-              <a class="flex items-center gap-3 rounded-xl px-3 py-2 text-slate-300 hover:bg-slate-800 hover:text-white" href="#">
-                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <path d="M8 6h11v13H8z" />
-                  <path d="M5 11h3" />
-                  <path d="M5 7h3" />
-                  <path d="M5 15h3" />
-                </svg>
-                Documents
-              </a>
-              <a class="flex items-center gap-3 rounded-xl px-3 py-2 text-slate-300 hover:bg-slate-800 hover:text-white" href="#">
-                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <path d="M7 4h10v16H7z" />
-                  <path d="M9 8h6" />
-                  <path d="M9 12h6" />
-                  <path d="M9 16h4" />
-                </svg>
-                Surveys
-              </a>
-            </div>
-          </div>
-
-          <div class="space-y-2 text-xs uppercase tracking-[0.2em] text-slate-500">
-            <p class="px-3">Payroll</p>
-            <div class="space-y-2 text-sm normal-case tracking-normal">
-              <a class="flex items-center gap-3 rounded-xl px-3 py-2 text-slate-300 hover:bg-slate-800 hover:text-white" href="#">
-                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <circle cx="12" cy="12" r="8" />
-                  <path d="M12 8v8" />
-                  <path d="M9 10h6" />
-                </svg>
-                Payroll
               </a>
             </div>
           </div>
@@ -166,13 +117,13 @@
 
           <div class="flex items-center gap-3 text-slate-500">
             <button class="h-9 w-9 rounded-full border border-slate-300 flex items-center justify-center bg-slate-100 hover:bg-white" type="button" aria-label="Notifications">
-              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M6 8a6 6 0 0 1 12 0c0 7 3 7 3 7H3s3 0 3-7" />
                 <path d="M10 19a2 2 0 0 0 4 0" />
               </svg>
             </button>
             <button class="h-9 w-9 rounded-full border border-slate-300 flex items-center justify-center bg-slate-100 hover:bg-white" type="button" aria-label="Help">
-              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="9" />
                 <path d="M9.5 9.5a2.5 2.5 0 1 1 4 2.1c-.8.5-1.5 1.2-1.5 2.4" />
                 <circle cx="12" cy="17" r="0.75" />
