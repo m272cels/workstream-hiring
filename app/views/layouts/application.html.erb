@@ -178,8 +178,17 @@
                 <circle cx="12" cy="17" r="0.75" />
               </svg>
             </button>
-            <div class="h-9 w-9 rounded-full bg-slate-500 text-white flex items-center justify-center text-xs font-semibold">
-              WL
+            <div class="flex items-center">
+              <% if organizations_for_picker.any? %>
+                <%= form_with url: organization_switch_path, method: :post do %>
+                  <%= select_tag :organization_id,
+                    options_from_collection_for_select(organizations_for_picker, :id, :name, current_organization&.id),
+                    class: "h-9 rounded-full border border-slate-300 bg-white px-3 text-sm text-slate-700",
+                    onchange: "this.form.requestSubmit()" %>
+                <% end %>
+              <% else %>
+                <span class="text-xs text-slate-500">No organizations</span>
+              <% end %>
             </div>
           </div>
         </header>

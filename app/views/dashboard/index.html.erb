@@ -4,6 +4,13 @@
   <div class="text-sm text-slate-600">
     All Brands · All Locations
   </div>
+  <div class="text-sm text-slate-600">
+    <% if current_organization %>
+      Viewing <span class="font-semibold text-slate-800"><%= current_organization.name %></span>
+    <% else %>
+      No organizations seeded yet.
+    <% end %>
+  </div>
 
   <div class="rounded-2xl border border-slate-200 bg-white/60 p-6 shadow-sm">
     <h2 class="text-lg font-semibold text-slate-800">Dashboard coming soon</h2>
