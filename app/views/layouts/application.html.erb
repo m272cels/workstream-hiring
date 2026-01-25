@@ -49,12 +49,13 @@
 
         <nav class="space-y-6 text-sm">
           <div class="space-y-2">
-            <a class="flex items-center gap-3 rounded-xl px-3 py-2 text-slate-300 hover:bg-slate-800 hover:text-white" href="#">
+            <%= link_to root_path,
+              class: "flex items-center gap-3 rounded-xl px-3 py-2 #{current_page?(root_path) ? "bg-slate-800 text-white" : "text-slate-300 hover:bg-slate-800 hover:text-white"}" do %>
               <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5.5a1 1 0 0 1-1-1v-6h-3v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" />
               </svg>
               Home
-            </a>
+            <% end %>
             <a class="flex items-center gap-3 rounded-xl px-3 py-2 text-slate-300 hover:bg-slate-800 hover:text-white" href="#">
               <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M3 3v18h18" />
