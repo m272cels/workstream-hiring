@@ -116,19 +116,22 @@
           </div>
 
           <div class="flex items-center gap-3 text-slate-500">
-            <button class="h-9 w-9 rounded-full border border-slate-300 flex items-center justify-center bg-slate-100 hover:bg-white" type="button" aria-label="Notifications">
-              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M6 8a6 6 0 0 1 12 0c0 7 3 7 3 7H3s3 0 3-7" />
-                <path d="M10 19a2 2 0 0 0 4 0" />
-              </svg>
-            </button>
-            <button class="h-9 w-9 rounded-full border border-slate-300 flex items-center justify-center bg-slate-100 hover:bg-white" type="button" aria-label="Help">
-              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="9" />
-                <path d="M9.5 9.5a2.5 2.5 0 1 1 4 2.1c-.8.5-1.5 1.2-1.5 2.4" />
-                <circle cx="12" cy="17" r="0.75" />
-              </svg>
-            </button>
+            <details class="relative">
+              <summary class="h-9 w-9 list-none rounded-full border border-slate-300 flex items-center justify-center bg-slate-100 hover:bg-white cursor-pointer" aria-label="Help">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M9.5 9.5a2.5 2.5 0 1 1 4 2.1c-.8.5-1.5 1.2-1.5 2.4" />
+                  <circle cx="12" cy="17" r="0.75" />
+                </svg>
+              </summary>
+              <div class="absolute right-0 mt-3 w-64 rounded-2xl border border-slate-200 bg-white p-4 text-xs text-slate-600 shadow-lg">
+                <p class="font-semibold text-slate-800">Demo workspace</p>
+                <p class="mt-2">
+                  This is a demo of the Workstream-style hiring admin. Use the organization switcher to view data for
+                  different brands.
+                </p>
+              </div>
+            </details>
             <div class="flex items-center">
               <% if organizations_for_picker.any? %>
                 <%= form_with url: organization_switch_path, method: :post do %>
