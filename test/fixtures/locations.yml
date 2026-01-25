@@ -1,0 +1,11 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+downtown:
+  organization: one
+  name: Downtown
+  address: 123 Market Street
+  city: San Francisco
+  state: CA
+  zip_code: 94105
+  phone: 415-555-0199
+  active: true
