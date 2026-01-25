@@ -11,6 +11,10 @@
 
     <%= yield :head %>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
     <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
 
@@ -23,9 +27,167 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
-    <main class="container mx-auto mt-28 px-5 flex">
-      <%= yield %>
-    </main>
+  <body style="font-family: 'Manrope', 'Avenir Next', 'Helvetica Neue', sans-serif;">
+    <div class="min-h-screen bg-slate-200 text-slate-900 flex">
+      <aside class="w-64 bg-slate-900 text-slate-200 px-4 py-6 flex flex-col">
+        <div class="flex items-center justify-between mb-8">
+          <div class="h-10 w-10 rounded-xl bg-blue-600 flex items-center justify-center text-white font-semibold">
+            ≋
+          </div>
+          <button class="text-slate-400 hover:text-slate-200" type="button" aria-label="Collapse sidebar">
+            <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M3 5.75A.75.75 0 0 1 3.75 5h12.5a.75.75 0 0 1 0 1.5H3.75A.75.75 0 0 1 3 5.75Zm0 4.25a.75.75 0 0 1 .75-.75h12.5a.75.75 0 0 1 0 1.5H3.75A.75.75 0 0 1 3 10Zm0 4.25a.75.75 0 0 1 .75-.75h7.5a.75.75 0 0 1 0 1.5h-7.5A.75.75 0 0 1 3 14.25Z" clip-rule="evenodd" />
+            </svg>
+          </button>
+        </div>
+
+        <nav class="space-y-6 text-sm">
+          <div class="space-y-2">
+            <a class="flex items-center gap-3 rounded-xl px-3 py-2 text-slate-300 hover:bg-slate-800 hover:text-white" href="#">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5.5a1 1 0 0 1-1-1v-6h-3v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" />
+              </svg>
+              Home
+            </a>
+            <a class="flex items-center gap-3 rounded-xl px-3 py-2 text-slate-300 hover:bg-slate-800 hover:text-white" href="#">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg>
+              Messages
+            </a>
+            <a class="flex items-center gap-3 rounded-xl px-3 py-2 text-slate-300 hover:bg-slate-800 hover:text-white" href="#">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M8 7V3m8 4V3M5 11h14M5 21h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2z" />
+              </svg>
+              Scheduling
+            </a>
+            <a class="flex items-center gap-3 rounded-xl px-3 py-2 text-slate-300 hover:bg-slate-800 hover:text-white" href="#">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M3 3v18h18" />
+                <path d="m7 15 4-4 3 3 5-5" />
+              </svg>
+              Reporting
+            </a>
+          </div>
+
+          <div class="space-y-2 text-xs uppercase tracking-[0.2em] text-slate-500">
+            <p class="px-3">Hiring</p>
+            <div class="space-y-2 text-sm normal-case tracking-normal">
+              <a class="flex items-center gap-3 rounded-xl px-3 py-2 bg-slate-800 text-white" href="#">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M16 11c1.66 0 3-1.79 3-4s-1.34-4-3-4-3 1.79-3 4 1.34 4 3 4Z" />
+                  <path d="M8 11c1.66 0 3-1.79 3-4S9.66 3 8 3 5 4.79 5 7s1.34 4 3 4Z" />
+                  <path d="M5 21v-2a4 4 0 0 1 4-4h7" />
+                  <path d="M14 21v-2a4 4 0 0 1 4-4h1" />
+                </svg>
+                Applicants
+              </a>
+              <a class="flex items-center gap-3 rounded-xl px-3 py-2 text-slate-300 hover:bg-slate-800 hover:text-white" href="#">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M4 4h16v12H8l-4 4z" />
+                  <path d="M8 9h8" />
+                  <path d="M8 13h5" />
+                </svg>
+                Sourcing Tools
+              </a>
+              <a class="flex items-center gap-3 rounded-xl px-3 py-2 text-slate-300 hover:bg-slate-800 hover:text-white" href="#">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M6 3h12v6H6z" />
+                  <path d="M6 13h12v8H6z" />
+                </svg>
+                Job Postings
+              </a>
+            </div>
+          </div>
+
+          <div class="space-y-2 text-xs uppercase tracking-[0.2em] text-slate-500">
+            <p class="px-3">Team Management</p>
+            <div class="space-y-2 text-sm normal-case tracking-normal">
+              <a class="flex items-center gap-3 rounded-xl px-3 py-2 text-slate-300 hover:bg-slate-800 hover:text-white" href="#">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M12 11c2.21 0 4-2.24 4-5s-1.79-5-4-5-4 2.24-4 5 1.79 5 4 5Z" />
+                  <path d="M3 21v-2a6 6 0 0 1 6-6h6a6 6 0 0 1 6 6v2" />
+                </svg>
+                Team
+              </a>
+              <a class="flex items-center gap-3 rounded-xl px-3 py-2 text-slate-300 hover:bg-slate-800 hover:text-white" href="#">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M4 7h16" />
+                  <path d="M7 4v6" />
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                </svg>
+                E-Verify
+              </a>
+              <a class="flex items-center gap-3 rounded-xl px-3 py-2 text-slate-300 hover:bg-slate-800 hover:text-white" href="#">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M8 6h11v13H8z" />
+                  <path d="M5 11h3" />
+                  <path d="M5 7h3" />
+                  <path d="M5 15h3" />
+                </svg>
+                Documents
+              </a>
+              <a class="flex items-center gap-3 rounded-xl px-3 py-2 text-slate-300 hover:bg-slate-800 hover:text-white" href="#">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M7 4h10v16H7z" />
+                  <path d="M9 8h6" />
+                  <path d="M9 12h6" />
+                  <path d="M9 16h4" />
+                </svg>
+                Surveys
+              </a>
+            </div>
+          </div>
+
+          <div class="space-y-2 text-xs uppercase tracking-[0.2em] text-slate-500">
+            <p class="px-3">Payroll</p>
+            <div class="space-y-2 text-sm normal-case tracking-normal">
+              <a class="flex items-center gap-3 rounded-xl px-3 py-2 text-slate-300 hover:bg-slate-800 hover:text-white" href="#">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <circle cx="12" cy="12" r="8" />
+                  <path d="M12 8v8" />
+                  <path d="M9 10h6" />
+                </svg>
+                Payroll
+              </a>
+            </div>
+          </div>
+        </nav>
+      </aside>
+
+      <div class="flex-1 flex flex-col">
+        <header class="h-16 px-8 flex items-center justify-between border-b border-slate-300 bg-slate-200">
+          <div class="flex items-center gap-3">
+            <h1 class="text-xl font-semibold text-slate-900"><%= content_for(:page_title) || "Dashboard" %></h1>
+            <svg class="h-4 w-4 text-slate-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 10.94l3.71-3.71a.75.75 0 1 1 1.06 1.06l-4.24 4.24a.75.75 0 0 1-1.06 0L5.25 8.29a.75.75 0 0 1-.02-1.08Z" clip-rule="evenodd" />
+            </svg>
+          </div>
+
+          <div class="flex items-center gap-3 text-slate-500">
+            <button class="h-9 w-9 rounded-full border border-slate-300 flex items-center justify-center bg-slate-100 hover:bg-white" type="button" aria-label="Notifications">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M6 8a6 6 0 0 1 12 0c0 7 3 7 3 7H3s3 0 3-7" />
+                <path d="M10 19a2 2 0 0 0 4 0" />
+              </svg>
+            </button>
+            <button class="h-9 w-9 rounded-full border border-slate-300 flex items-center justify-center bg-slate-100 hover:bg-white" type="button" aria-label="Help">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M9.5 9.5a2.5 2.5 0 1 1 4 2.1c-.8.5-1.5 1.2-1.5 2.4" />
+                <circle cx="12" cy="17" r="0.75" />
+              </svg>
+            </button>
+            <div class="h-9 w-9 rounded-full bg-slate-500 text-white flex items-center justify-center text-xs font-semibold">
+              WL
+            </div>
+          </div>
+        </header>
+
+        <main class="flex-1 bg-slate-100 px-8 py-6">
+          <%= yield %>
+        </main>
+      </div>
+    </div>
   </body>
 </html>
