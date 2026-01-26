@@ -10,6 +10,9 @@ class HiringFlowsController < ApplicationController
     return redirect_to root_path, alert: "Select an organization first." unless @organization
 
     @hiring_flow = @organization.hiring_flows.build(default: false)
+    HiringFlow::DEFAULT_STAGE_TEMPLATES.each do |attrs|
+      @hiring_flow.hiring_stages.build(attrs)
+    end
   end
 
   def create
@@ -18,7 +21,6 @@ class HiringFlowsController < ApplicationController
     @hiring_flow = @organization.hiring_flows.build(hiring_flow_params)
 
     if @hiring_flow.save
-      @hiring_flow.ensure_default_stages
       redirect_to hiring_flow_path(@hiring_flow), notice: "Hiring flow created."
     else
       render :new, status: :unprocessable_entity
@@ -40,6 +42,11 @@ class HiringFlowsController < ApplicationController
   end
 
   def hiring_flow_params
-    params.require(:hiring_flow).permit(:name, :description, :default)
+    params.require(:hiring_flow).permit(
+      :name,
+      :description,
+      :default,
+      hiring_stages_attributes: [ :id, :name, :position, :stage_type, :description, :_destroy ]
+    )
   end
 end

@@ -13,6 +13,8 @@ class HiringFlow < ApplicationRecord
   has_many :hiring_stages, dependent: :destroy
   has_many :jobs, dependent: :restrict_with_error
 
+  accepts_nested_attributes_for :hiring_stages, allow_destroy: true
+
   validates :name, presence: true
   validate :single_default_per_organization, if: :default?
 

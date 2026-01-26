@@ -36,6 +36,83 @@
       </label>
     </div>
 
+    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm" data-controller="hiring-flow-stages">
+      <div>
+        <h3 class="text-sm font-semibold text-slate-700">Stages</h3>
+        <p class="text-xs text-slate-500">Add or remove stages before creating the flow.</p>
+      </div>
+
+      <div class="mt-4 space-y-4" data-hiring-flow-stages-target="list">
+        <%= form.fields_for :hiring_stages do |stage_fields| %>
+          <div class="relative grid gap-4 rounded-xl border border-slate-100 bg-slate-50 p-4 md:grid-cols-[auto_2fr_1fr]" data-hiring-flow-stages-target="row" draggable="true" data-action="dragstart->hiring-flow-stages#dragStart dragover->hiring-flow-stages#dragOver drop->hiring-flow-stages#drop dragend->hiring-flow-stages#dragEnd">
+            <div class="flex items-start pt-2">
+              <span class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-400 cursor-grab">
+                <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <circle cx="7" cy="6" r="1.2" />
+                  <circle cx="7" cy="10" r="1.2" />
+                  <circle cx="7" cy="14" r="1.2" />
+                  <circle cx="13" cy="6" r="1.2" />
+                  <circle cx="13" cy="10" r="1.2" />
+                  <circle cx="13" cy="14" r="1.2" />
+                </svg>
+              </span>
+            </div>
+            <div>
+              <%= stage_fields.label :name, class: "text-xs font-semibold text-slate-600" %>
+              <%= stage_fields.text_field :name, class: "mt-2 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" %>
+            </div>
+            <div>
+              <%= stage_fields.label :stage_type, "Type", class: "text-xs font-semibold text-slate-600" %>
+              <%= stage_fields.text_field :stage_type, class: "mt-2 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" %>
+            </div>
+            <%= stage_fields.hidden_field :position, data: { hiring_flow_stages_target: "position" } %>
+            <button type="button" class="absolute right-3 top-3 text-slate-400 transition hover:text-rose-600" data-action="hiring-flow-stages#remove" aria-label="Remove stage">
+              <span class="text-sm">×</span>
+            </button>
+            <%= stage_fields.hidden_field :_destroy, value: 0, data: { hiring_flow_stages_target: "destroy" } %>
+          </div>
+        <% end %>
+      </div>
+
+      <template data-hiring-flow-stages-target="template">
+        <%= form.fields_for :hiring_stages, HiringStage.new, child_index: "NEW_RECORD" do |stage_fields| %>
+          <div class="relative grid gap-4 rounded-xl border border-slate-100 bg-slate-50 p-4 md:grid-cols-[auto_2fr_1fr]" data-hiring-flow-stages-target="row" draggable="true" data-action="dragstart->hiring-flow-stages#dragStart dragover->hiring-flow-stages#dragOver drop->hiring-flow-stages#drop dragend->hiring-flow-stages#dragEnd">
+            <div class="flex items-start pt-2">
+              <span class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-400 cursor-grab">
+                <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <circle cx="7" cy="6" r="1.2" />
+                  <circle cx="7" cy="10" r="1.2" />
+                  <circle cx="7" cy="14" r="1.2" />
+                  <circle cx="13" cy="6" r="1.2" />
+                  <circle cx="13" cy="10" r="1.2" />
+                  <circle cx="13" cy="14" r="1.2" />
+                </svg>
+              </span>
+            </div>
+            <div>
+              <%= stage_fields.label :name, class: "text-xs font-semibold text-slate-600" %>
+              <%= stage_fields.text_field :name, class: "mt-2 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" %>
+            </div>
+            <div>
+              <%= stage_fields.label :stage_type, "Type", class: "text-xs font-semibold text-slate-600" %>
+              <%= stage_fields.text_field :stage_type, class: "mt-2 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" %>
+            </div>
+            <%= stage_fields.hidden_field :position, data: { hiring_flow_stages_target: "position" } %>
+            <button type="button" class="absolute right-3 top-3 text-slate-400 transition hover:text-rose-600" data-action="hiring-flow-stages#remove" aria-label="Remove stage">
+              <span class="text-sm">×</span>
+            </button>
+            <%= stage_fields.hidden_field :_destroy, value: 0, data: { hiring_flow_stages_target: "destroy" } %>
+          </div>
+        <% end %>
+      </template>
+
+      <div class="mt-4">
+        <button type="button" class="rounded-full border border-slate-300 bg-white px-4 py-1.5 text-xs font-semibold text-slate-700" data-action="hiring-flow-stages#add">
+          Add stage
+        </button>
+      </div>
+    </div>
+
     <div class="flex items-center gap-3">
       <%= form.submit "Create flow", class: "rounded-full bg-slate-900 px-6 py-2 text-sm font-semibold text-white" %>
       <%= link_to "Cancel", hiring_flows_path, class: "text-sm font-semibold text-slate-600" %>
