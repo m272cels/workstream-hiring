@@ -104,6 +104,40 @@ end
 
 puts "Seeded #{Location.count} locations."
 
+puts "Seeding hiring flows..."
+
+flow_templates = [
+  {
+    name: "Hourly Staff",
+    description: "Standard hourly hiring pipeline.",
+    default: true
+  },
+  {
+    name: "Management",
+    description: "Leadership hiring pipeline.",
+    default: false
+  }
+]
+
+stage_templates = HiringFlow::DEFAULT_STAGE_TEMPLATES
+
+Organization.find_each do |organization|
+  organization.hiring_flows.where.not(name: "Hourly Staff").update_all(default: false)
+
+  flow_templates.each do |template|
+    flow = organization.hiring_flows.find_or_create_by!(name: template[:name])
+    flow.update!(template)
+
+    stage_templates.each do |stage_attrs|
+      stage = flow.hiring_stages.find_or_initialize_by(name: stage_attrs[:name])
+      stage.assign_attributes(stage_attrs.merge(organization_id: organization.id))
+      stage.save!
+    end
+  end
+end
+
+puts "Seeded #{HiringFlow.count} hiring flows and #{HiringStage.count} stages."
+
 puts "Seeding jobs..."
 
 job_seed_data = {
@@ -217,9 +251,11 @@ job_seed_data.each do |location_name, jobs|
   location = Location.find_by(name: location_name)
   next unless location
 
+  flow = HiringFlow.default_for(location.organization) || HiringFlow.create_default_for(location.organization)
+
   jobs.each do |attrs|
     job = location.jobs.find_or_create_by!(title: attrs[:title])
-    job.update!(attrs.merge(organization_id: location.organization_id))
+    job.update!(attrs.merge(organization_id: location.organization_id, hiring_flow_id: flow.id))
   end
 end
 
