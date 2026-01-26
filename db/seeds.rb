@@ -103,3 +103,124 @@ location_seed_data.each do |org_name, locations|
 end
 
 puts "Seeded #{Location.count} locations."
+
+puts "Seeding jobs..."
+
+job_seed_data = {
+  "Downtown" => [
+    {
+      title: "Crew Member",
+      description: "Serve guests during peak lunch and dinner hours.",
+      status: "published",
+      employment_type: "part_time",
+      pay_rate_min: 17.50,
+      pay_rate_max: 20.00,
+      positions_available: 4
+    },
+    {
+      title: "Shift Manager",
+      description: "Lead a fast-paced team and manage shift operations.",
+      status: "published",
+      employment_type: "full_time",
+      pay_rate_min: 22.00,
+      pay_rate_max: 26.00,
+      positions_available: 2
+    }
+  ],
+  "West Side" => [
+    {
+      title: "Line Cook",
+      description: "Prep and execute menu items with speed and consistency.",
+      status: "published",
+      employment_type: "full_time",
+      pay_rate_min: 19.00,
+      pay_rate_max: 23.00,
+      positions_available: 3
+    },
+    {
+      title: "Dining Room Host",
+      description: "Greet guests and manage the seating flow.",
+      status: "draft",
+      employment_type: "part_time",
+      pay_rate_min: 16.00,
+      pay_rate_max: 18.50,
+      positions_available: 1
+    }
+  ],
+  "Airport" => [
+    {
+      title: "Barista",
+      description: "Prepare coffee drinks and handle mobile orders.",
+      status: "published",
+      employment_type: "seasonal",
+      pay_rate_min: 18.00,
+      pay_rate_max: 21.00,
+      positions_available: 2
+    }
+  ],
+  "Mission" => [
+    {
+      title: "Produce Associate",
+      description: "Maintain fresh produce displays and assist shoppers.",
+      status: "published",
+      employment_type: "full_time",
+      pay_rate_min: 18.50,
+      pay_rate_max: 21.50,
+      positions_available: 2
+    },
+    {
+      title: "Stock Clerk",
+      description: "Restock shelves and support inventory counts.",
+      status: "published",
+      employment_type: "part_time",
+      pay_rate_min: 17.00,
+      pay_rate_max: 19.00,
+      positions_available: 3
+    }
+  ],
+  "Marina" => [
+    {
+      title: "Assistant Store Manager",
+      description: "Support daily operations and lead closing shifts.",
+      status: "published",
+      employment_type: "full_time",
+      pay_rate_min: 24.00,
+      pay_rate_max: 28.00,
+      positions_available: 1
+    }
+  ],
+  "North Beach" => [
+    {
+      title: "Cafe Lead",
+      description: "Coach the team on drink quality and hospitality.",
+      status: "published",
+      employment_type: "full_time",
+      pay_rate_min: 21.00,
+      pay_rate_max: 25.00,
+      positions_available: 1
+    }
+  ],
+  "Sunset" => [
+    {
+      title: "Pastry Prep",
+      description: "Bake and package pastries for morning service.",
+      status: "closed",
+      employment_type: "temporary",
+      pay_rate_min: 19.50,
+      pay_rate_max: 22.00,
+      positions_available: 1
+    }
+  ]
+}
+
+job_seed_data.each do |location_name, jobs|
+  location = Location.find_by(name: location_name)
+  next unless location
+
+  jobs.each do |attrs|
+    job = location.jobs.find_or_create_by!(title: attrs[:title])
+    job.update!(attrs.merge(organization_id: location.organization_id))
+  end
+end
+
+puts "Seeded #{Job.count} jobs."
