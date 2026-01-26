@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+hourly_new:
+  organization: one
+  hiring_flow: hourly_staff
+  name: New Application
+  position: 1
+  stage_type: new
+
+hourly_screening:
+  organization: one
+  hiring_flow: hourly_staff
+  name: Screening
+  position: 2
+  stage_type: screening

@@ -1,7 +1,7 @@
 require "application_system_test_case"
 
 class JobsTest < ApplicationSystemTestCase
-  fixtures :organizations, :locations, :jobs, :hiring_flows
+  fixtures :organizations, :locations, :jobs, :hiring_flows, :hiring_stages
 
   test "creating a job posting" do
     visit jobs_path
@@ -26,5 +26,13 @@ class JobsTest < ApplicationSystemTestCase
     click_on "Create Job"
 
     assert_text "Please review the errors below"
+  end
+
+  test "viewing a job" do
+    visit job_path(jobs(:crew_member))
+
+    assert_text "Crew Member"
+    assert_text "Hiring flow"
+    assert_text "Hourly Staff"
   end
 end
