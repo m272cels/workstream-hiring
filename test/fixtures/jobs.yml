@@ -1,0 +1,23 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+crew_member:
+  organization: one
+  location: downtown
+  title: Crew Member
+  description: Serve guests during peak hours.
+  status: published
+  employment_type: part_time
+  pay_rate_min: 17.50
+  pay_rate_max: 20.00
+  positions_available: 4
+
+host:
+  organization: one
+  location: west_side
+  title: Dining Room Host
+  description: Greet guests and manage the seating flow.
+  status: draft
+  employment_type: part_time
+  pay_rate_min: 16.00
+  pay_rate_max: 18.50
+  positions_available: 1

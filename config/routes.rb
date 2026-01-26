@@ -12,7 +12,7 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   root "home#index"
 
-  resources :jobs, only: [ :index ]
+  resources :jobs, only: [ :index, :new, :create, :edit, :update ]
 
   post "organization_switch", to: "organization_switches#update"
 end

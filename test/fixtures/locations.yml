@@ -9,3 +9,13 @@ downtown:
   zip_code: 94105
   phone: 415-555-0199
   active: true
+
+west_side:
+  organization: one
+  name: West Side
+  address: 455 Oak Avenue
+  city: Oakland
+  state: CA
+  zip_code: 94607
+  phone: 510-555-0188
+  active: true

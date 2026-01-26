@@ -7,9 +7,8 @@
       <h2 class="text-2xl font-semibold text-slate-900">Job Postings</h2>
       <p class="text-sm text-slate-600">Track openings across your locations.</p>
     </div>
-    <button class="rounded-full border border-slate-300 bg-white px-5 py-2 text-sm font-semibold text-slate-700 shadow-sm">
-      Create Job Posting
-    </button>
+    <%= link_to "Create Job Posting", new_job_path,
+      class: "rounded-full border border-slate-300 bg-white px-5 py-2 text-sm font-semibold text-slate-700 shadow-sm" %>
   </div>
 
   <%= form_with url: jobs_path, method: :get, class: "flex flex-wrap items-center gap-3" do %>
