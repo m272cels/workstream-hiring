@@ -1,10 +1,14 @@
 <% content_for :page_title, "Hiring Flows" %>
 
 <section class="space-y-6">
-  <div>
-    <p class="text-sm text-slate-600">Hiring Pipeline Templates</p>
-    <h2 class="text-2xl font-semibold text-slate-900">Hiring Flows</h2>
-    <p class="text-sm text-slate-600">Standardize stages across roles and locations.</p>
+  <div class="flex flex-wrap items-start justify-between gap-4">
+    <div>
+      <p class="text-sm text-slate-600">Hiring Pipeline Templates</p>
+      <h2 class="text-2xl font-semibold text-slate-900">Hiring Flows</h2>
+      <p class="text-sm text-slate-600">Standardize stages across roles and locations.</p>
+    </div>
+    <%= link_to "Create Flow", new_hiring_flow_path,
+      class: "rounded-full border border-slate-300 bg-white px-5 py-2 text-sm font-semibold text-slate-700 shadow-sm" %>
   </div>
 
   <% if @hiring_flows.any? %>

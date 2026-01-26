@@ -1,0 +1,44 @@
+<% content_for :page_title, "New Hiring Flow" %>
+
+<section class="space-y-6">
+  <div>
+    <p class="text-sm text-slate-600">Hiring Pipeline Templates</p>
+    <h2 class="text-2xl font-semibold text-slate-900">Create hiring flow</h2>
+    <p class="text-sm text-slate-600">Set up a new flow for <%= @organization&.name %>.</p>
+  </div>
+
+  <%= form_with model: @hiring_flow, class: "space-y-6" do |form| %>
+    <% if @hiring_flow.errors.any? %>
+      <div class="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700">
+        <p class="font-semibold">Please review the errors below:</p>
+        <ul class="mt-2 list-disc pl-5">
+          <% @hiring_flow.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="grid gap-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <div>
+        <%= form.label :name, class: "text-sm font-semibold text-slate-700" %>
+        <%= form.text_field :name, class: "mt-2 w-full rounded-xl border border-slate-300 px-4 py-2 text-sm" %>
+      </div>
+
+      <div>
+        <%= form.label :description, class: "text-sm font-semibold text-slate-700" %>
+        <%= form.text_area :description, rows: 3, class: "mt-2 w-full rounded-xl border border-slate-300 px-4 py-2 text-sm" %>
+      </div>
+
+      <label class="flex items-center gap-2 text-sm text-slate-600">
+        <%= form.check_box :default, class: "rounded border-slate-300" %>
+        Set as default flow for this organization
+      </label>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <%= form.submit "Create flow", class: "rounded-full bg-slate-900 px-6 py-2 text-sm font-semibold text-white" %>
+      <%= link_to "Cancel", hiring_flows_path, class: "text-sm font-semibold text-slate-600" %>
+    </div>
+  <% end %>
+</section>

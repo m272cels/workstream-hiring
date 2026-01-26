@@ -6,6 +6,25 @@ class HiringFlowsController < ApplicationController
     @hiring_flows = @organization ? @organization.hiring_flows.order(:name) : HiringFlow.none
   end
 
+  def new
+    return redirect_to root_path, alert: "Select an organization first." unless @organization
+
+    @hiring_flow = @organization.hiring_flows.build(default: false)
+  end
+
+  def create
+    return redirect_to root_path, alert: "Select an organization first." unless @organization
+
+    @hiring_flow = @organization.hiring_flows.build(hiring_flow_params)
+
+    if @hiring_flow.save
+      @hiring_flow.ensure_default_stages
+      redirect_to hiring_flow_path(@hiring_flow), notice: "Hiring flow created."
+    else
+      render :new, status: :unprocessable_entity
+    end
+  end
+
   def show
     @hiring_stages = @hiring_flow.hiring_stages.order(:position)
   end
@@ -18,5 +37,9 @@ class HiringFlowsController < ApplicationController
 
   def set_flow
     @hiring_flow = @organization.hiring_flows.find(params[:id])
+  end
+
+  def hiring_flow_params
+    params.require(:hiring_flow).permit(:name, :description, :default)
   end
 end
