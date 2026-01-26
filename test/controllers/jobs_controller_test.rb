@@ -20,6 +20,7 @@ class JobsControllerTest < ActionDispatch::IntegrationTest
 
   test "create adds a new job" do
     location = locations(:downtown)
+    flow = hiring_flows(:hourly_staff)
 
     assert_difference -> { Job.count }, 1 do
       post jobs_path, params: {
@@ -28,6 +29,7 @@ class JobsControllerTest < ActionDispatch::IntegrationTest
           description: "Prep espresso drinks and open the cafe.",
           status: "published",
           employment_type: "part_time",
+          hiring_flow_id: flow.id,
           positions_available: 2,
           pay_rate_min: 17.50,
           pay_rate_max: 19.00,

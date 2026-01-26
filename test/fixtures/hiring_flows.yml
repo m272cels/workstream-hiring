@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+hourly_staff:
+  organization: one
+  name: Hourly Staff
+  description: Standard hourly hiring pipeline.
+  default: true
+
+management:
+  organization: one
+  name: Management
+  description: Leadership hiring pipeline.
+  default: false

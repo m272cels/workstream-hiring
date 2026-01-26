@@ -1,7 +1,7 @@
 require "application_system_test_case"
 
 class JobsTest < ApplicationSystemTestCase
-  fixtures :organizations, :locations, :jobs
+  fixtures :organizations, :locations, :jobs, :hiring_flows
 
   test "creating a job posting" do
     visit jobs_path
@@ -10,6 +10,7 @@ class JobsTest < ApplicationSystemTestCase
     fill_in "Title", with: "Morning Barista"
     fill_in "Description", with: "Prep espresso drinks and open the cafe."
     select "Downtown", from: "Location"
+    select "Hourly Staff", from: "Hiring flow"
     select "Published", from: "Status"
     fill_in "Positions available", with: 2
     fill_in "Pay rate min", with: 18.50

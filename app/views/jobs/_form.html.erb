@@ -23,11 +23,23 @@
       </div>
 
       <div>
-        <%= form.label :location_id, "Location", class: "text-sm font-semibold text-slate-700" %>
+        <%= form.label :location_id, "Location", class: "text-sm font-semibold text-slate-700 leading-none" %>
         <%= form.collection_select :location_id, locations, :id, :name,
           { selected: (job.location_id.presence || locations.first&.id) },
-          class: "mt-2 w-full rounded-xl border border-slate-300 px-4 py-2 text-sm",
-          required: true %>
+          class: "mt-2 w-full rounded-xl border border-slate-300 px-4 py-2 text-sm" %>
+      </div>
+
+      <div>
+        <% selected_flow = job.hiring_flow || hiring_flows.find(&:default?) || hiring_flows.first %>
+        <div class="flex items-center justify-between mt-[10px]">
+          <%= form.label :hiring_flow_id, "Hiring flow", class: "text-sm font-semibold text-slate-700 leading-none" %>
+          <% if selected_flow %>
+            <%= link_to "View flow", hiring_flow_path(selected_flow), class: "text-xs font-semibold text-slate-600 underline leading-none" %>
+          <% end %>
+        </div>
+        <%= form.collection_select :hiring_flow_id, hiring_flows, :id, :name,
+          { selected: selected_flow&.id },
+          class: "mt-2 w-full rounded-xl border border-slate-300 px-4 py-2 text-sm" %>
       </div>
 
       <div>

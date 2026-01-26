@@ -3,6 +3,7 @@
 crew_member:
   organization: one
   location: downtown
+  hiring_flow: hourly_staff
   title: Crew Member
   description: Serve guests during peak hours.
   status: published
@@ -14,6 +15,7 @@ crew_member:
 host:
   organization: one
   location: west_side
+  hiring_flow: hourly_staff
   title: Dining Room Host
   description: Greet guests and manage the seating flow.
   status: draft

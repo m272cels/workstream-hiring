@@ -88,6 +88,15 @@
                 </svg>
                 Job Postings
               <% end %>
+              <%= link_to hiring_flows_path,
+                class: "flex items-center gap-3 rounded-xl px-3 py-2 #{current_page?(hiring_flows_path) ? "bg-slate-800 text-white" : "text-slate-300 hover:bg-slate-800 hover:text-white"}" do %>
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 6h16" />
+                  <path d="M4 12h10" />
+                  <path d="M4 18h6" />
+                </svg>
+                Hiring Flows
+              <% end %>
             </div>
           </div>
 

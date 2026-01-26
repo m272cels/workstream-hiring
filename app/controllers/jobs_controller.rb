@@ -1,13 +1,17 @@
 class JobsController < ApplicationController
   before_action :set_organization
   before_action :set_locations
-  before_action :set_job, only: [ :edit, :update ]
+  before_action :set_hiring_flows, only: [ :new, :create, :edit, :update ]
+  before_action :set_job, only: [ :show, :edit, :update ]
 
   def index
     @jobs = @organization ? @organization.jobs.includes(:location) : Job.none
     @jobs = @jobs.where(location_id: params[:location_id]) if params[:location_id].present?
     @jobs = @jobs.where(status: params[:status]) if params[:status].present?
     @jobs = @jobs.order(created_at: :desc)
+  end
+
+  def show
   end
 
   def new
@@ -49,8 +53,18 @@ class JobsController < ApplicationController
     @locations = @organization ? @organization.locations.order(:name) : Location.none
   end
 
+  def set_hiring_flows
+    @hiring_flows = @organization ? @organization.hiring_flows.order(:name) : HiringFlow.none
+    return unless @organization
+
+    if @hiring_flows.none?
+      HiringFlow.create_default_for(@organization)
+      @hiring_flows = @organization.hiring_flows.order(:name)
+    end
+  end
+
   def set_job
-    @job = @organization.jobs.find(params[:id])
+    @job = @organization.jobs.includes(:location, :hiring_flow).find(params[:id])
   end
 
   def job_params
@@ -62,7 +76,8 @@ class JobsController < ApplicationController
       :pay_rate_min,
       :pay_rate_max,
       :positions_available,
-      :location_id
+      :location_id,
+      :hiring_flow_id
     )
   end
 end
