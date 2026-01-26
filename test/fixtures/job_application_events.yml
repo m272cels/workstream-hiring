@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+crew_submission:
+  organization: one
+  job_application: crew_application
+  hiring_stage: hourly_new
+  event_type: application_submitted
+
+host_submission:
+  organization: one
+  job_application: host_application
+  hiring_stage: hourly_screening
+  event_type: application_submitted

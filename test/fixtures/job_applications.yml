@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+crew_application:
+  organization: one
+  job: crew_member
+  candidate: sammy
+  current_stage: hourly_new
+  notes: Applied via careers page.
+
+host_application:
+  organization: one
+  job: host
+  candidate: nori
+  current_stage: hourly_screening
+  notes: Applied via Indeed.

@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+sammy:
+  first_name: Sammy
+  last_name: Robles
+  email: sammy.robles@example.com
+  phone: 415-555-0101
+  source: careers_page
+
+nori:
+  first_name: Nori
+  last_name: Wilson
+  email: nori.wilson@example.com
+  phone: 415-555-0102
+  source: indeed
