@@ -13,8 +13,8 @@
       include_blank: "All Jobs",
       class: "h-10 rounded-full border border-slate-300 bg-white px-4 text-sm text-slate-700",
       onchange: "this.form.requestSubmit()" %>
-    <%= select_tag :stage_id,
-      options_from_collection_for_select(@stages, :id, :name, params[:stage_id]),
+    <%= select_tag :stage_name,
+      options_for_select(@stage_names, params[:stage_name]),
       include_blank: "All Stages",
       class: "h-10 rounded-full border border-slate-300 bg-white px-4 text-sm text-slate-700",
       onchange: "this.form.requestSubmit()" %>

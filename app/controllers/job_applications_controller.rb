@@ -4,7 +4,7 @@ class JobApplicationsController < ApplicationController
 
   def index
     @jobs = @organization ? @organization.jobs.order(:title) : Job.none
-    @stages = @organization ? @organization.hiring_stages.order(:position) : HiringStage.none
+    @stage_names = @organization ? @organization.hiring_stages.select(:name).distinct.order(:name).pluck(:name) : []
 
     @job_applications = JobApplication.none
     return unless @organization
@@ -14,7 +14,9 @@ class JobApplicationsController < ApplicationController
       .order(created_at: :desc)
 
     @job_applications = @job_applications.where(job_id: params[:job_id]) if params[:job_id].present?
-    @job_applications = @job_applications.where(current_stage_id: params[:stage_id]) if params[:stage_id].present?
+    if params[:stage_name].present?
+      @job_applications = @job_applications.joins(:current_stage).where(hiring_stages: { name: params[:stage_name] })
+    end
   end
 
   def show
