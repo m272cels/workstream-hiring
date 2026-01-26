@@ -1,0 +1,71 @@
+<% content_for :page_title, "Applicants" %>
+
+<section class="space-y-6">
+  <div>
+    <p class="text-sm text-slate-600">Applicants</p>
+    <h2 class="text-2xl font-semibold text-slate-900">Applications</h2>
+    <p class="text-sm text-slate-600">Review applicants across active job postings.</p>
+  </div>
+
+  <%= form_with url: job_applications_path, method: :get, class: "flex flex-wrap items-center gap-3" do %>
+    <%= select_tag :job_id,
+      options_from_collection_for_select(@jobs, :id, :title, params[:job_id]),
+      include_blank: "All Jobs",
+      class: "h-10 rounded-full border border-slate-300 bg-white px-4 text-sm text-slate-700",
+      onchange: "this.form.requestSubmit()" %>
+    <%= select_tag :stage_id,
+      options_from_collection_for_select(@stages, :id, :name, params[:stage_id]),
+      include_blank: "All Stages",
+      class: "h-10 rounded-full border border-slate-300 bg-white px-4 text-sm text-slate-700",
+      onchange: "this.form.requestSubmit()" %>
+  <% end %>
+
+  <% if @job_applications.any? %>
+    <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <table class="min-w-full text-left text-sm">
+        <thead class="bg-slate-100 text-xs uppercase tracking-wide text-slate-500">
+          <tr>
+            <th class="px-6 py-3">Candidate</th>
+            <th class="px-6 py-3">Job</th>
+            <th class="px-6 py-3">Stage</th>
+            <th class="px-6 py-3">Match</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          <% @job_applications.each do |job_application| %>
+            <tr class="hover:bg-slate-50">
+              <td class="px-6 py-4">
+                <%= link_to job_application_path(job_application), class: "font-semibold text-slate-900" do %>
+                  <%= job_application.candidate.first_name %> <%= job_application.candidate.last_name %>
+                <% end %>
+                <p class="text-xs text-slate-500"><%= job_application.candidate.email %></p>
+              </td>
+              <td class="px-6 py-4">
+                <p class="font-semibold text-slate-800"><%= job_application.job.title %></p>
+                <p class="text-xs text-slate-500"><%= job_application.job.location.name %></p>
+              </td>
+              <td class="px-6 py-4">
+                <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
+                  <%= job_application.current_stage.name %>
+                </span>
+              </td>
+              <td class="px-6 py-4">
+                <% if job_application.match_score.present? %>
+                  <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
+                    <%= job_application.match_score %>
+                  </span>
+                <% else %>
+                  <span class="text-xs text-slate-400">—</span>
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <div class="rounded-2xl border border-dashed border-slate-300 bg-white/60 p-6 text-sm text-slate-600">
+      No applications yet. Seed data with <code class="rounded bg-slate-100 px-1">bin/rails db:seed</code>.
+    </div>
+  <% end %>
+</section>

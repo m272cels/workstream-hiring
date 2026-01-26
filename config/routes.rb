@@ -13,6 +13,7 @@ Rails.application.routes.draw do
   root "home#index"
 
   resources :jobs, only: [ :index, :show, :new, :create, :edit, :update ]
+  resources :job_applications, only: [ :index, :show, :update ]
   resources :hiring_flows, only: [ :index, :show, :new, :create ]
 
   post "organization_switch", to: "organization_switches#update"

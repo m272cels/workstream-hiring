@@ -68,14 +68,15 @@
           <div class="space-y-2 text-xs uppercase tracking-[0.2em] text-slate-500">
             <p class="px-3">Hiring</p>
             <div class="space-y-2 text-sm normal-case tracking-normal">
-              <a class="flex items-center gap-3 rounded-xl px-3 py-2 text-slate-300 hover:bg-slate-800 hover:text-white" href="#">
+              <%= link_to job_applications_path,
+                class: "flex items-center gap-3 rounded-xl px-3 py-2 #{current_page?(job_applications_path) ? "bg-slate-800 text-white" : "text-slate-300 hover:bg-slate-800 hover:text-white"}" do %>
                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="3.5" y="3.5" width="17" height="17" rx="3" />
                   <circle cx="12" cy="10" r="3" />
                   <path d="M6.5 18c1.4-2.3 3.3-3.5 5.5-3.5s4.1 1.2 5.5 3.5" />
                 </svg>
                 Applicants
-              </a>
+              <% end %>
               <%= link_to jobs_path,
                 class: "flex items-center gap-3 rounded-xl px-3 py-2 #{current_page?(jobs_path) ? "bg-slate-800 text-white" : "text-slate-300 hover:bg-slate-800 hover:text-white"}" do %>
                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
