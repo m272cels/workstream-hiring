@@ -260,3 +260,64 @@ job_seed_data.each do |location_name, jobs|
 end
 
 puts "Seeded #{Job.count} jobs."
+
+puts "Seeding candidates and applications..."
+
+candidate_seed_data = [
+  { first_name: "Sammy", last_name: "Robles", email: "sammy.robles@example.com", phone: "415-555-0101", source: "careers_page" },
+  { first_name: "Nori", last_name: "Wilson", email: "nori.wilson@example.com", phone: "415-555-0102", source: "indeed" },
+  { first_name: "Jae", last_name: "Park", email: "jae.park@example.com", phone: "415-555-0103", source: "referral" },
+  { first_name: "Priya", last_name: "Patel", email: "priya.patel@example.com", phone: "415-555-0104", source: "text_to_apply" },
+  { first_name: "Luis", last_name: "Martinez", email: "luis.martinez@example.com", phone: "415-555-0105", source: "careers_page" },
+  { first_name: "Hana", last_name: "Kim", email: "hana.kim@example.com", phone: "415-555-0106", source: "indeed" },
+  { first_name: "Marco", last_name: "Santos", email: "marco.santos@example.com", phone: "415-555-0107", source: "referral" },
+  { first_name: "Taylor", last_name: "Ng", email: "taylor.ng@example.com", phone: "415-555-0108", source: "careers_page" },
+  { first_name: "Ava", last_name: "Brown", email: "ava.brown@example.com", phone: "415-555-0109", source: "indeed" },
+  { first_name: "Omar", last_name: "Khan", email: "omar.khan@example.com", phone: "415-555-0110", source: "text_to_apply" },
+  { first_name: "Maya", last_name: "Singh", email: "maya.singh@example.com", phone: "415-555-0111", source: "referral" },
+  { first_name: "Eli", last_name: "Chang", email: "eli.chang@example.com", phone: "415-555-0112", source: "careers_page" },
+  { first_name: "Jordan", last_name: "Lee", email: "jordan.lee@example.com", phone: "415-555-0113", source: "indeed" },
+  { first_name: "Sofia", last_name: "Garcia", email: "sofia.garcia@example.com", phone: "415-555-0114", source: "careers_page" },
+  { first_name: "Ben", last_name: "Nguyen", email: "ben.nguyen@example.com", phone: "415-555-0115", source: "referral" },
+  { first_name: "Ari", last_name: "Lopez", email: "ari.lopez@example.com", phone: "415-555-0116", source: "text_to_apply" },
+  { first_name: "Claire", last_name: "Johnson", email: "claire.johnson@example.com", phone: "415-555-0117", source: "indeed" },
+  { first_name: "Mateo", last_name: "Reyes", email: "mateo.reyes@example.com", phone: "415-555-0118", source: "careers_page" },
+  { first_name: "Ivy", last_name: "Chen", email: "ivy.chen@example.com", phone: "415-555-0119", source: "referral" },
+  { first_name: "Grace", last_name: "Kim", email: "grace.kim@example.com", phone: "415-555-0120", source: "careers_page" }
+]
+
+candidate_seed_data.each do |attrs|
+  candidate = Candidate.find_or_initialize_by(email: attrs[:email])
+  candidate.assign_attributes(attrs)
+  candidate.save!
+end
+
+jobs = Job.includes(hiring_flow: :hiring_stages)
+candidates = Candidate.all.to_a
+stage_pool = [ "new" ] * 4 + [ "screening" ] * 3 + [ "review" ] * 2 + [ "interview" ] * 1 + [ "offer" ] * 1 + [ "hired" ] * 1 + [ "rejected" ] * 1
+
+jobs.each do |job|
+  stages_by_type = job.hiring_flow.hiring_stages.index_by(&:stage_type)
+  next if stages_by_type.empty?
+
+  candidates.sample(5).each do |candidate|
+    next if JobApplication.exists?(candidate_id: candidate.id, job_id: job.id)
+
+    initial_stage = stages_by_type["new"] || stages_by_type.values.first
+    application = JobApplication.create!(
+      organization_id: job.organization_id,
+      job: job,
+      candidate: candidate,
+      current_stage: initial_stage,
+      notes: "Applied via #{candidate.source.to_s.humanize}."
+    )
+
+    target_type = stage_pool.sample
+    target_stage = stages_by_type[target_type] || initial_stage
+    if target_stage != application.current_stage
+      application.move_to_stage!(target_stage)
+    end
+  end
+end
+
+puts "Seeded #{Candidate.count} candidates and #{JobApplication.count} applications."
