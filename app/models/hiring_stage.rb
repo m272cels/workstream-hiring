@@ -1,6 +1,7 @@
 class HiringStage < ApplicationRecord
   belongs_to :organization
   belongs_to :hiring_flow
+  has_many :job_applications, foreign_key: :current_stage_id, dependent: :nullify
 
   validates :name, presence: true
   validates :position, presence: true

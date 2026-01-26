@@ -2,6 +2,7 @@ class Job < ApplicationRecord
   belongs_to :location
   belongs_to :organization
   belongs_to :hiring_flow
+  has_many :job_applications, dependent: :destroy
 
   enum :status, %w[draft published closed].index_by(&:to_sym), default: :draft
   enum :employment_type, %w[full_time part_time seasonal temporary contract].index_by(&:to_sym), default: :full_time
