@@ -1,3 +1,8 @@
+if Organization.exists? || Job.exists? || Candidate.exists?
+  puts "Seed data already present. Skipping db:seed."
+  return
+end
+
 puts "Seeding organizations..."
 
 organizations = [
