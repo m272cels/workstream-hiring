@@ -9,6 +9,7 @@ class JobApplication < ApplicationRecord
   validate :organization_matches_job
 
   before_validation :assign_organization
+  before_save :assign_match_score
   after_create :create_submission_event
 
   def move_to_stage!(stage, notes: nil)
@@ -43,6 +44,27 @@ class JobApplication < ApplicationRecord
       event_type: "application_submitted",
       hiring_stage: current_stage
     )
+  end
+
+  def assign_match_score
+    self.match_score = calculate_match_score
+  end
+
+  def calculate_match_score
+    questions = job&.screening_questions || []
+    return nil if questions.empty?
+
+    answers = screening_answers || {}
+    matches = questions.count do |question|
+      key = question["key"] || question["id"] || question["question"]
+      expected = question["expected"]
+      next false if key.blank? || expected.blank?
+
+      answer = answers[key.to_s] || answers[key.to_sym]
+      answer.to_s.strip.casecmp(expected.to_s.strip).zero?
+    end
+
+    ((matches.to_f / questions.size) * 100).round
   end
 
   def timestamp_updates(stage)

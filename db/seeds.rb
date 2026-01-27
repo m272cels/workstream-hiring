@@ -149,7 +149,11 @@ job_seed_data = {
       employment_type: "part_time",
       pay_rate_min: 17.50,
       pay_rate_max: 20.00,
-      positions_available: 4
+      positions_available: 4,
+      screening_questions: [
+        { key: "availability", question: "Open availability?", expected: "yes" },
+        { key: "customer_service", question: "Customer service experience?", expected: "yes" }
+      ]
     },
     {
       title: "Shift Manager",
@@ -158,7 +162,11 @@ job_seed_data = {
       employment_type: "full_time",
       pay_rate_min: 22.00,
       pay_rate_max: 26.00,
-      positions_available: 2
+      positions_available: 2,
+      screening_questions: [
+        { key: "leadership", question: "People management experience?", expected: "yes" },
+        { key: "availability", question: "Open availability?", expected: "yes" }
+      ]
     }
   ],
   "West Side" => [
@@ -169,7 +177,11 @@ job_seed_data = {
       employment_type: "full_time",
       pay_rate_min: 19.00,
       pay_rate_max: 23.00,
-      positions_available: 3
+      positions_available: 3,
+      screening_questions: [
+        { key: "food_safety", question: "Food safety certification?", expected: "yes" },
+        { key: "availability", question: "Open availability?", expected: "yes" }
+      ]
     },
     {
       title: "Dining Room Host",
@@ -189,7 +201,11 @@ job_seed_data = {
       employment_type: "seasonal",
       pay_rate_min: 18.00,
       pay_rate_max: 21.00,
-      positions_available: 2
+      positions_available: 2,
+      screening_questions: [
+        { key: "coffee", question: "Coffee or espresso experience?", expected: "yes" },
+        { key: "availability", question: "Open availability?", expected: "yes" }
+      ]
     }
   ],
   "Mission" => [
@@ -200,7 +216,11 @@ job_seed_data = {
       employment_type: "full_time",
       pay_rate_min: 18.50,
       pay_rate_max: 21.50,
-      positions_available: 2
+      positions_available: 2,
+      screening_questions: [
+        { key: "lifting", question: "Able to lift 25+ lbs?", expected: "yes" },
+        { key: "availability", question: "Open availability?", expected: "yes" }
+      ]
     },
     {
       title: "Stock Clerk",
@@ -304,11 +324,23 @@ jobs.each do |job|
     next if JobApplication.exists?(candidate_id: candidate.id, job_id: job.id)
 
     initial_stage = stages_by_type["new"] || stages_by_type.values.first
+    answers = {}
+    if job.screening_questions.present?
+      job.screening_questions.each do |question|
+        key = question["key"] || question["id"] || question["question"]
+        next if key.blank?
+
+        expected = question["expected"].to_s
+        answers[key.to_s] = rand < 0.75 ? expected : "no"
+      end
+    end
+
     application = JobApplication.create!(
       organization_id: job.organization_id,
       job: job,
       candidate: candidate,
       current_stage: initial_stage,
+      screening_answers: answers,
       notes: "Applied via #{candidate.source.to_s.humanize}."
     )
 

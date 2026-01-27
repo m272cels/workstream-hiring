@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_01_26_124000) do
+ActiveRecord::Schema[8.1].define(version: 2026_01_26_133000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -99,6 +99,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_26_124000) do
     t.decimal "pay_rate_max", precision: 8, scale: 2
     t.decimal "pay_rate_min", precision: 8, scale: 2
     t.integer "positions_available", default: 1, null: false
+    t.jsonb "screening_questions", default: [], null: false
     t.string "status", default: "draft", null: false
     t.string "title", null: false
     t.datetime "updated_at", null: false

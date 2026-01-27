@@ -17,6 +17,9 @@ class JobApplicationsController < ApplicationController
     if params[:stage_name].present?
       @job_applications = @job_applications.joins(:current_stage).where(hiring_stages: { name: params[:stage_name] })
     end
+    if params[:top_matches] == "1"
+      @job_applications = @job_applications.where("match_score >= ?", 80)
+    end
   end
 
   def show
